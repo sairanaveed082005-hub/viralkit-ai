@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Viral Hook Generator - ViralKit AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6c35ff;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6c35ff;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c35ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 16px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #6c35ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #6c35ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5425d8;
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .hook {
+            background: #f5f1ff;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: 17px;
+        }
+
+        .hook-number {
+            color: #6c35ff;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: #222;
+        }
+
+        .copy-btn:hover {
+            background: #000;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #6c35ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+
+            .box {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🚀 ViralKit AI
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="box">
+
+        <h1>🎯 Viral Hook Generator</h1>
+
+        <p class="subtitle">
+            Create attention-grabbing hooks for TikTok, YouTube Shorts and Instagram Reels.
+        </p>
+
+        <label for="topic">
+            Enter Your Video Topic
+        </label>
+
+        <textarea
+            id="topic"
+            placeholder="Example: Funny tomato becomes a superhero..."
+        ></textarea>
+
+        <button onclick="generateHooks()">
+            ✨ Generate Viral Hooks
+        </button>
+
+
+        <div class="result" id="result">
+
+            <div class="hook">
+                <span class="hook-number">Hook 1:</span>
+                <span id="hook1"></span>
+            </div>
+
+            <div class="hook">
+                <span class="hook-number">Hook 2:</span>
+                <span id="hook2"></span>
+            </div>
+
+            <div class="hook">
+                <span class="hook-number">Hook 3:</span>
+                <span id="hook3"></span>
+            </div>
+
+            <div class="hook">
+                <span class="hook-number">Hook 4:</span>
+                <span id="hook4"></span>
+            </div>
+
+            <div class="hook">
+                <span class="hook-number">Hook 5:</span>
+                <span id="hook5"></span>
+            </div>
+
+            <button class="copy-btn" onclick="copyHooks()">
+                📋 Copy All Hooks
+            </button>
+
+        </div>
+
+
+        <a class="back" href="index.html">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function generateHooks() {
+
+    const topic = document
+        .getElementById("topic")
+        .value
+        .trim();
+
+    if (topic === "") {
+
+        alert("Please enter your video topic first!");
+
+        return;
+    }
+
+
+    document.getElementById("hook1").innerText =
+        "You won't believe what happens when " +
+        topic + "! 😱";
+
+    document.getElementById("hook2").innerText =
+        "Nobody expected this from " +
+        topic + "... 🔥";
+
+    document.getElementById("hook3").innerText =
+        "Wait until you see the ending of " +
+        topic + "! 👀";
+
+    document.getElementById("hook4").innerText =
+        "POV: " + topic +
+        " suddenly changes everything! 🤯";
+
+    document.getElementById("hook5").innerText =
+        "This is the craziest thing you'll see today: " +
+        topic + "! 🚀";
+
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+
+function copyHooks() {
+
+    const hooks =
+        document.getElementById("hook1").innerText + "\n" +
+        document.getElementById("hook2").innerText + "\n" +
+        document.getElementById("hook3").innerText + "\n" +
+        document.getElementById("hook4").innerText + "\n" +
+        document.getElementById("hook5").innerText;
+
+
+    navigator.clipboard.writeText(hooks);
+
+    alert("Hooks copied! ✅");
+}
+
+</script>
+
+</body>
+</html>

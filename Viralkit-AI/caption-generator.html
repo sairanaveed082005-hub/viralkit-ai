@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TikTok Caption Generator - ViralKit AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f8fc;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #6c35ff;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #6c35ff;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #6c35ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 16px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #6c35ff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #6c35ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5425d8;
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f5f1ff;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .result h2 {
+            color: #6c35ff;
+            margin-bottom: 15px;
+        }
+
+        .result h3 {
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        #caption {
+            white-space: pre-line;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #6c35ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+
+            .box {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🚀 ViralKit AI
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+
+</header>
+
+
+<div class="container">
+
+    <div class="box">
+
+        <h1>📱 TikTok Caption Generator</h1>
+
+        <p class="subtitle">
+            Create catchy captions and hashtags for your TikTok videos.
+        </p>
+
+
+        <label for="topic">
+            Enter Your Video Topic
+        </label>
+
+        <textarea
+            id="topic"
+            placeholder="Example: Funny tomato becomes a superhero..."
+        ></textarea>
+
+
+        <button onclick="generateCaption()">
+            ✨ Generate Caption
+        </button>
+
+
+        <div class="result" id="result">
+
+            <h2>🔥 Your Caption</h2>
+
+            <p id="caption"></p>
+
+
+            <h3>#️⃣ Hashtags</h3>
+
+            <p id="hashtags"></p>
+
+        </div>
+
+
+        <a class="back" href="index.html">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function generateCaption() {
+
+    const topic = document
+        .getElementById("topic")
+        .value
+        .trim();
+
+
+    if (topic === "") {
+
+        alert("Please enter your video topic first!");
+
+        return;
+    }
+
+
+    const captions = [
+
+        "POV: You thought this was going to be normal... 😂🔥",
+
+        "Wait for it... 👀 You won't believe what happens next! 😱",
+
+        "This is officially the funniest thing you'll see today! 😂",
+
+        "Nobody expected this ending! 🤯🔥",
+
+        "I wasn't ready for what happened next! 😳",
+
+        "This video deserves to go VIRAL! 🚀🔥"
+
+    ];
+
+
+    const randomCaption =
+        captions[
+            Math.floor(Math.random() * captions.length)
+        ];
+
+
+    const finalCaption =
+        randomCaption +
+        "\n\n🎬 Video: " +
+        topic;
+
+
+    document.getElementById("caption").innerText =
+        finalCaption;
+
+
+    document.getElementById("hashtags").innerText =
+        "#TikTok #Viral #Trending #FYP #ForYou " +
+        "#ViralVideo #ContentCreator #Reels";
+
+
+    document.getElementById("result").style.display =
+        "block";
+}
+
+</script>
+
+</body>
+</html>
